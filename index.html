@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Online Examination System</title>
+<style>
+/* ===== GENERAL STYLING ===== */
+body {
+    font-family: 'Times New Roman', Times, serif;
+    background: #f0eafc;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 500px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* ===== HEADINGS ===== */
+h2, h3 {
+    color: #4b0082;
+    margin-bottom: 20px;
+}
+
+p, label, ul {
+    color: #333;
+    font-size: 16px;
+    text-align: left;
+}
+
+/* ===== INPUTS ===== */
+input[type=text], input[type=password], input[type=radio] {
+    margin: 8px 0;
+    cursor: pointer;
+    width: 95%;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: #8a2be2;
+    color: white;
+    padding: 12px;
+    text-decoration: none;
+    border-radius: 10px;
+    margin-top: 15px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #5d1a9b;
+}
+
+/* ===== QUESTION CARD ===== */
+.question {
+    background: #f9f0ff;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 12px;
+    border-left: 6px solid #8a2be2;
+    text-align: left;
+}
+
+/* ===== RESULT BAR ===== */
+.result-bar {
+    width: 100%;
+    background: #ddd;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.result-fill {
+    height: 22px;
+    width: 0; /* Will be set dynamically */
+    background: #32cd32;
+    text-align: right;
+    padding-right: 8px;
+    color: white;
+    font-weight: bold;
+    border-radius: 20px;
+    transition: width 1s;
+}
+
+/* ===== HIDE PAGES ===== */
+.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<!-- ===== LOGIN PAGE ===== -->
+<div class="container" id="loginPage">
+    <h2>AI Online Examination</h2>
+    <form onsubmit="loginStudent(); return false;">
+        <input type="text" id="studentNameInput" placeholder="Enter Your Name" required>
+        <input type="text" placeholder="Student ID" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit" class="btn">Login</button>
+    </form>
+</div>
+
+<!-- ===== EXAM PAGE ===== -->
+<div class="container hidden" id="examPage">
+    <h2>MCQ Test</h2>
+
+    <div class="question">
+        <p>1. What is supervised learning in AI?</p>
+        <label><input type="radio" name="q1" value="a"> Learning from labeled data</label>
+        <label><input type="radio" name="q1" value="b"> Learning without data</label>
+        <label><input type="radio" name="q1" value="c"> Unsupervised clustering</label>
+    </div>
+
+    <div class="question">
+        <p>2. Which algorithm is used for regression problems?</p>
+        <label><input type="radio" name="q2" value="a"> Linear Regression</label>
+        <label><input type="radio" name="q2" value="b"> K-Means</label>
+        <label><input type="radio" name="q2" value="c"> Decision Tree Classification</label>
+    </div>
+
+    <div class="question">
+        <p>3. What does NLP stand for?</p>
+        <label><input type="radio" name="q3" value="a"> Natural Language Processing</label>
+        <label><input type="radio" name="q3" value="b"> Neural Learning Process</label>
+        <label><input type="radio" name="q3" value="c"> Network Language Protocol</label>
+    </div>
+
+    <div class="question">
+        <p>4. Which AI model is used for image recognition?</p>
+        <label><input type="radio" name="q4" value="a"> CNN</label>
+        <label><input type="radio" name="q4" value="b"> RNN</label>
+        <label><input type="radio" name="q4" value="c"> KNN</label>
+    </div>
+
+    <div class="question">
+        <p>5. What is reinforcement learning?</p>
+        <label><input type="radio" name="q5" value="a"> Learning by rewards & penalties</label>
+        <label><input type="radio" name="q5" value="b"> Learning from labeled data</label>
+        <label><input type="radio" name="q5" value="c"> Clustering input data</label>
+    </div>
+
+    <div class="question">
+        <p>6. Which AI is used in chatbots?</p>
+        <label><input type="radio" name="q6" value="a"> NLP</label>
+        <label><input type="radio" name="q6" value="b"> CV</label>
+        <label><input type="radio" name="q6" value="c"> Robotics</label>
+    </div>
+
+    <div class="question">
+        <p>7. What is overfitting in AI?</p>
+        <label><input type="radio" name="q7" value="a"> Model fits training data too well</label>
+        <label><input type="radio" name="q7" value="b"> Model generalizes perfectly</label>
+        <label><input type="radio" name="q7" value="c"> Model ignores data</label>
+    </div>
+
+    <div class="question">
+        <p>8. Which activation function is used in neural networks?</p>
+        <label><input type="radio" name="q8" value="a"> ReLU</label>
+        <label><input type="radio" name="q8" value="b"> Linear Regression</label>
+        <label><input type="radio" name="q8" value="c"> K-Means</label>
+    </div>
+
+    <div class="question">
+        <p>9. Which is an unsupervised learning algorithm?</p>
+        <label><input type="radio" name="q9" value="a"> K-Means</label>
+        <label><input type="radio" name="q9" value="b"> Decision Tree</label>
+        <label><input type="radio" name="q9" value="c"> Linear Regression</label>
+    </div>
+
+    <div class="question">
+        <p>10. AI in self-driving cars mainly uses?</p>
+        <label><input type="radio" name="q10" value="a"> Computer Vision & ML</label>
+        <label><input type="radio" name="q10" value="b"> Text Processing</label>
+        <label><input type="radio" name="q10" value="c"> Database Management</label>
+    </div>
+
+    <button class="btn" onclick="submitExam()">Submit Exam</button>
+</div>
+
+<!-- ===== RESULT PAGE ===== -->
+<div class="container hidden" id="resultPage">
+    <h2>Exam Result</h2>
+    <p><strong>Student Name:</strong> <span id="studentNameDisplay"></span></p>
+    <p><strong>Score:</strong> <span id="scoreText"></span></p>
+    <p><strong>Performance Level:</strong> <span id="performance"></span></p>
+
+    <h3>AI-Based Analysis</h3>
+    <ul>
+        <li>Strength: <span id="strength"></span></li>
+        <li>Weak Area: <span id="weak"></span></li>
+        <li>Recommended Difficulty Level: <span id="difficulty"></span></li>
+    </ul>
+
+    <h3>Score Visualization</h3>
+    <div class="result-bar">
+        <div class="result-fill" id="resultFill">0%</div>
+    </div>
+
+    <button class="btn" onclick="showPage('loginPage')">Logout</button>
+</div>
+
+<script>
+// ===== GLOBAL VARIABLES =====
+let studentName = "";
+
+// ===== LOGIN FUNCTION =====
+function loginStudent() {
+    studentName = document.getElementById('studentNameInput').value;
+    showPage('examPage');
+}
+
+// ===== CORRECT ANSWERS =====
+const answers = {
+    q1: 'a', q2: 'a', q3: 'a', q4: 'a', q5: 'a',
+    q6: 'a', q7: 'a', q8: 'a', q9: 'a', q10: 'a'
+};
+
+// ===== SUBMIT FUNCTION =====
+function submitExam() {
+    let score = 0;
+    for (let i = 1; i <= 10; i++) {
+        let q = document.querySelector('input[name="q'+i+'"]:checked');
+        if(q && q.value === answers['q'+i]) score++;
+    }
+
+    // Set performance
+    let performance = '';
+    if(score <= 4) performance = 'Poor';
+    else if(score <= 7) performance = 'Good';
+    else performance = 'Excellent';
+
+    // AI analysis placeholders
+    let strength = 'Basics of AI';
+    let weak = 'Advanced Neural Networks';
+    let difficulty = score <=4 ? 'Easy' : score <=7 ? 'Medium' : 'Hard';
+
+    // Display results
+    document.getElementById('studentNameDisplay').innerText = studentName;
+    document.getElementById('scoreText').innerText = score + ' / 10';
+    document.getElementById('performance').innerText = performance;
+    document.getElementById('strength').innerText = strength;
+    document.getElementById('weak').innerText = weak;
+    document.getElementById('difficulty').innerText = difficulty;
+
+    // Animate score bar
+    const fill = document.getElementById('resultFill');
+    fill.style.width = (score*10) + '%';
+    fill.innerText = (score*10) + '%';
+
+    showPage('resultPage');
+}
+
+// ===== PAGE SWITCH FUNCTION =====
+function showPage(pageId) {
+    document.getElementById('loginPage').classList.add('hidden');
+    document.getElementById('examPage').classList.add('hidden');
+    document.getElementById('resultPage').classList.add('hidden');
+    document.getElementById(pageId).classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
